@@ -1,4 +1,4 @@
-<!DOCTYPE html> 
+ <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -12,27 +12,33 @@
   --light:#f9f9f9;
   --card:#ffffff;
   --text:#333;
-}
 
+  /* EVEN BIGGER fonts */
+  --h1: 4rem;
+  --h2: 3rem;
+  --h3: 2rem;
+  --p: 1.5rem;
+}
 body{
   font-family:'Poppins',Arial,sans-serif;
   margin:0;
   background:var(--light);
   color:var(--text);
+  overflow-x:hidden;
 }
 
 header{
   background:var(--dark);
   color:white;
-  padding:30px 20px;
+  padding:24px 18px;
   text-align:center;
 }
-header h1{margin:0;font-size:2.4em;font-weight:700;}
-header p{margin:8px 0 0;color:#cfd6e0;}
+header h1{margin:0;font-size:var(--h1);font-weight:700;}
+header p{margin:8px 0 0;color:#cfd6e0; font-size:var(--p);}
 
 .products{
   display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  grid-template-columns:1fr; /* MOBILE FIRST */
   gap:14px;
   padding:14px;
   max-width:1100px;
@@ -55,19 +61,26 @@ header p{margin:8px 0 0;color:#cfd6e0;}
 }
 
 .card-body{
-  padding:12px;
+  padding:14px;
 }
 
 .card h3{
   margin:0;
-  font-size:1.05em;
+  font-size:var(--h3);
   font-weight:700;
 }
 
 .price{
   font-weight:700;
   margin:6px 0;
-  font-size:0.95em;
+  font-size:var(--p);
+  color:#0b1c2d;
+}
+
+.desc{
+  font-size:var(--p);
+  color:#555;
+  margin:6px 0 10px;
 }
 
 .actions{
@@ -81,28 +94,38 @@ header p{margin:8px 0 0;color:#cfd6e0;}
   background:var(--primary);
   color:white;
   border:none;
-  padding:8px 10px;
-  border-radius:10px;
+  padding:10px 12px;
+  border-radius:12px;
   cursor:pointer;
   font-weight:700;
-  font-size:0.9em;
-}
-
-.card button:hover{
-  background:#e55a00;
+  font-size:1rem;
 }
 
 .card a.see{
   background: #0b1c2d;
   color: white;
-  padding:8px 10px;
-  border-radius:10px;
+  padding:10px 12px;
+  border-radius:12px;
   font-weight:700;
-  font-size:0.9em;
+  font-size:1rem;
   text-decoration:none;
   display:inline-flex;
   align-items:center;
   justify-content:center;
+}
+
+.product-img{
+  width:100%;
+  aspect-ratio: 4/3;
+  position:relative;
+  overflow:hidden;
+}
+
+.product-img img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
 }
 
 /* FILTER BAR */
@@ -126,12 +149,13 @@ header p{margin:8px 0 0;color:#cfd6e0;}
 }
 
 .filterBtn{
-  padding:8px 12px;
+  padding:10px 12px;
   border:none;
   border-radius:12px;
   background:#ddd;
   font-weight:700;
   cursor:pointer;
+  font-size:1rem;
 }
 
 .filterBtn.active{
@@ -140,10 +164,11 @@ header p{margin:8px 0 0;color:#cfd6e0;}
 }
 
 #searchInput{
-  width:260px;
-  padding:10px;
+  width:100%;
+  padding:12px;
   border-radius:12px;
   border:1px solid #ccc;
+  font-size:1.05rem;
 }
 
 /* ADMIN BUTTON */
@@ -151,7 +176,7 @@ header p{margin:8px 0 0;color:#cfd6e0;}
   position:fixed;
   bottom:15px;
   right:15px;
-  padding:10px 12px;
+  padding:12px 14px;
   border-radius:12px;
   border:none;
   background:var(--dark);
@@ -186,29 +211,28 @@ header p{margin:8px 0 0;color:#cfd6e0;}
 .modal-content h2{
   margin-top:0;
   text-align:center;
+  font-size:1.6rem;
 }
 
 .modal-content input{
   width:100%;
-  padding:10px;
+  padding:12px;
   margin:10px 0;
   border-radius:10px;
   border:1px solid #ccc;
+  font-size:1rem;
 }
 
 .modal-content button{
   width:100%;
-  padding:10px;
+  padding:12px;
   border:none;
   border-radius:10px;
   background:var(--primary);
   color:white;
   font-weight:700;
+  font-size:1rem;
   cursor:pointer;
-}
-
-.modal-content button:hover{
-  background:#e55a00;
 }
 
 /* ADMIN PANEL */
@@ -223,25 +247,27 @@ header p{margin:8px 0 0;color:#cfd6e0;}
 }
 
 #adminPanel input{
-  padding:8px;
+  padding:10px;
   margin:6px;
   border-radius:8px;
   border:1px solid #ccc;
+  font-size:1rem;
 }
 #adminPanel button{
-  padding:8px 10px;
+  padding:10px 12px;
   border-radius:8px;
   border:none;
   background:var(--primary);
   color:white;
   font-weight:700;
+  font-size:1rem;
   cursor:pointer;
 }
 #adminPanel button:hover{ background:#e55a00; }
 
 .adminGrid{
   display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  grid-template-columns:1fr;
   gap:10px;
 }
 
@@ -262,6 +288,7 @@ header p{margin:8px 0 0;color:#cfd6e0;}
 
 .ratingWrap h2{
   margin-top:0;
+  font-size:var(--h2);
 }
 
 .ratingRow{
@@ -274,7 +301,7 @@ header p{margin:8px 0 0;color:#cfd6e0;}
 .emojiBtn{
   border:1px solid #ddd;
   background:white;
-  padding:10px 12px;
+  padding:12px 14px;
   border-radius:12px;
   cursor:pointer;
   font-size:18px;
@@ -290,6 +317,7 @@ header p{margin:8px 0 0;color:#cfd6e0;}
   margin-top:10px;
   font-weight:700;
   color:var(--dark);
+  font-size:1.1rem;
 }
 
 #commentsList{
@@ -310,38 +338,54 @@ header p{margin:8px 0 0;color:#cfd6e0;}
 
 textarea{
   width:100%;
-  padding:10px;
+  padding:12px;
   border-radius:12px;
   border:1px solid #ccc;
   margin-top:10px;
   resize:none;
+  font-size:1rem;
 }
 
-/* PAYMENT SECTION */
-.payment{
+/* PRODUCT PAGE */
+.productPage{
+  display:none;
   max-width:1100px;
-  margin:40px auto 20px;
-  padding:20px;
-  background:white;
-  border-radius:14px;
-  box-shadow:0 2px 10px rgba(0,0,0,0.08);
+  margin:auto;
+  padding:14px;
 }
 
-.payment h2{margin-top:0;}
-.payment p{margin:6px 0;}
-
-.about{
-  max-width:1100px;
-  margin:20px auto 40px;
+.productPage .card{
   padding:20px;
-  background:#0b1c2d;
+}
+
+.productPage h2{margin:0; font-size:var(--h2);}
+.productPage p{margin:8px 0; font-size:var(--p);}
+.productPage .btnRow{display:flex; gap:10px; flex-wrap:wrap;}
+.productPage .btnRow button,
+.productPage .btnRow a{
+  padding:12px 14px;
+  border-radius:12px;
+  font-weight:700;
+  font-size:1rem;
+  text-decoration:none;
+}
+
+.backBtn{
+  background:#ddd;
+  color:#333;
+  border:none;
+}
+
+.orderBtn{
+  background:var(--primary);
   color:white;
-  border-radius:14px;
+  border:none;
 }
 
-/* =========================
-   THANK YOU POPUP (ANIMATED)
-========================= */
+.backBtn:hover{background:#ccc;}
+.orderBtn:hover{background:#e55a00;}
+
+/* THANK YOU POPUP */
 #thankYouPopup{
   display:none;
   position:fixed;
@@ -352,7 +396,6 @@ textarea{
   justify-content:center;
   align-items:center;
   z-index:9999;
-  animation: fadeIn 0.3s ease;
 }
 
 .popupBox{
@@ -361,33 +404,140 @@ textarea{
   border-radius:16px;
   text-align:center;
   box-shadow:0 0 20px rgba(0,0,0,0.35);
-  transform: scale(0.8);
-  animation: popIn 0.3s ease forwards;
 }
 
-@keyframes fadeIn{
-  from {opacity:0;}
-  to {opacity:1;}
+/* PAYMENT */
+.payment {
+  max-width: 1100px;
+  margin: 40px auto 20px;
+  padding: 20px;
+  background: linear-gradient(135deg, #ffffff, #fff7ed);
+  border-radius: 16px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.10);
 }
 
-@keyframes popIn{
-  from {transform: scale(0.8); opacity:0;}
-  to {transform: scale(1); opacity:1;}
+.payment h2 {
+  margin-top: 0;
+  font-size: var(--h2);
+  color: #0b1c2d;
+  text-align: center;
+}
+
+.paymentGrid {
+  display: grid;
+  grid-template-columns:1fr;
+  gap: 14px;
+  margin-top: 18px;
+}
+
+.paymentCard {
+  padding: 18px;
+  border-radius: 14px;
+  background: white;
+  border: 1px solid rgba(0,0,0,0.08);
+  box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+}
+
+.paymentCard h3 {
+  margin: 0;
+  color: #ff6600;
+}
+
+.paymentNote {
+  background: linear-gradient(135deg, #ff6600, #0b1c2d);
+  color: white;
+}
+
+.paymentNote p {
+  margin: 10px 0 0;
+  line-height: 1.5;
+}
+
+/* ABOUT */
+.about {
+  max-width: 1100px;
+  margin: 20px auto 40px;
+  padding: 20px;
+  background: linear-gradient(135deg, #0b1c2d, #1c2f4d);
+  color: white;
+  border-radius: 16px;
+}
+
+.aboutGrid {
+  display: grid;
+  grid-template-columns:1fr;
+  gap: 14px;
+}
+
+.aboutCard {
+  padding: 18px;
+  border-radius: 14px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.14);
+}
+
+.aboutCard h2 {
+  margin-top: 0;
+  color: #ff6600;
+}
+
+.aboutCard p {
+  line-height: 1.6;
+}
+
+.aboutCEO {
+  text-align: center;
+}
+
+.ceoTag {
+  margin-top: 8px;
+  opacity: 0.9;
+}
+
+.ceoBadge {
+  margin-top: 12px;
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.ceoBadge span {
+  padding: 6px 10px;
+  border-radius: 12px;
+  background: rgba(255,255,255,0.12);
+  border: 1px solid rgba(255,255,255,0.18);
+  font-weight: 700;
+}
+
+/* DESKTOP LAYOUT (still fine) */
+@media (min-width: 768px){
+  .products { grid-template-columns: 1fr; }
+  .paymentGrid { grid-template-columns: 1fr; }
+  .aboutGrid { grid-template-columns: 1fr; }
+  .adminGrid { grid-template-columns: 1fr; }
+}
+
+/* MOBILE EXTRA BIGGER */
+@media (max-width: 480px){
+  :root{
+    --h1: 4.5rem;
+    --h2: 3.3rem;
+    --h3: 2.2rem;
+    --p: 1.6rem;
+  }
 }
 </style>
 </head>
 
 <body>
-
 <header>
   <h1>KD Enterprise</h1>
   <p>Electronics & Phone Accessories – Moshi KCMC</p>
 </header>
 
-<!-- ADMIN BUTTON -->
 <button id="adminToggleBtn" onclick="openAdminModal()">Admin</button>
 
-<!-- SEARCH & FILTER -->
 <div class="filterBar">
   <div class="filterButtons">
     <button class="filterBtn active" onclick="filterProducts('All')">All</button>
@@ -406,7 +556,20 @@ textarea{
 
 <div class="products" id="products"></div>
 
-<!-- RATING + COMMENTS -->
+<div class="productPage" id="productPage">
+  <div class="card">
+    <h2 id="pName"></h2>
+    <p class="price" id="pPrice"></p>
+    <p id="pDesc"></p>
+    <p><strong>Category:</strong> <span id="pCat"></span></p>
+
+    <div class="btnRow">
+      <button class="backBtn" onclick="backToHome()">Back</button>
+      <button class="orderBtn" onclick="order(pNameText, pPriceText)">Order Now</button>
+    </div>
+  </div>
+</div>
+
 <div class="ratingWrap">
   <h2>Rate KD Enterprise</h2>
 
@@ -421,12 +584,11 @@ textarea{
   <div id="ratingMsg">No rating yet.</div>
 
   <textarea id="reviewComment" rows="4" placeholder="Write your comment..."></textarea>
-  <button style="margin-top:10px;background:var(--primary);color:white;border:none;padding:10px 12px;border-radius:12px;font-weight:700;cursor:pointer;" onclick="submitReview()">Submit Review</button>
+  <button style="margin-top:10px;" onclick="submitReview()">Submit Review</button>
 
   <div id="commentsList"></div>
 </div>
 
-<!-- THANK YOU POPUP -->
 <div id="thankYouPopup">
   <div class="popupBox">
     <h2>KD Says</h2>
@@ -434,7 +596,6 @@ textarea{
   </div>
 </div>
 
-<!-- ADMIN MODAL -->
 <div id="adminModal" class="modal">
   <div class="modal-content">
     <h2>Admin Login</h2>
@@ -444,7 +605,6 @@ textarea{
   </div>
 </div>
 
-<!-- ADMIN PANEL -->
 <div id="adminPanel">
   <h2>Admin Panel</h2>
   <p>Logged in as <strong>KD</strong></p>
@@ -454,7 +614,7 @@ textarea{
     <input id="newPrice" placeholder="Price">
     <input id="newCategory" placeholder="Category">
     <input id="newDesc" placeholder="Description">
-    <input id="newImg" placeholder="Image URL">
+    <input id="newImage" placeholder="Image URL (optional)">
     <button onclick="addProduct()">Add Product</button>
   </div>
 
@@ -462,6 +622,11 @@ textarea{
 
   <h3>Products List</h3>
   <div id="adminList"></div>
+
+  <hr>
+
+  <h3>Reviews</h3>
+  <div id="adminReviews"></div>
 
   <button class="logoutBtn" onclick="logout()">Logout</button>
 </div>
@@ -473,23 +638,12 @@ const REVIEWS_URL = "https://script.google.com/macros/s/AKfycbzOCr7mkxq4ZEoC9wes
 let products = [];
 let currentCategory = "All";
 let selectedRating = 0;
+let pNameText = "";
+let pPriceText = "";
 
-/* ADMIN LOGIN DETAILS */
 const ADMIN_USER = "KD";
 const ADMIN_PASS = "KD123";
 
-/* GOOGLE DRIVE IMAGE NORMALIZER */
-function normalizeImageURL(url){
-  if(!url) return "";
-  url = url.trim();
-  if(url.includes("drive.google.com")){
-    const m = url.match(/id=([a-zA-Z0-9_-]+)/) || url.match(/\/d\/([a-zA-Z0-9_-]+)/);
-    if(m) return `https://drive.google.com/uc?export=view&id=${m[1]}`;
-  }
-  return url;
-}
-
-/* FILTER LOGIC */
 function applyFilters(){
   const search = document.getElementById("searchInput").value.toLowerCase();
   const filtered = products.filter(p => {
@@ -513,7 +667,6 @@ function filterProducts(category){
   applyFilters();
 }
 
-/* FETCH PRODUCTS */
 function fetchProducts(){
   fetch(`${SHEET_URL}?products=true`)
     .then(r=>r.json())
@@ -526,23 +679,27 @@ function fetchProducts(){
     .catch(e=>console.error(e));
 }
 
-/* CUSTOMER VIEW */
 function renderProducts(prods){
   const c=document.getElementById("products");
   c.innerHTML="";
 
   prods.forEach(p=>{
-    const img=normalizeImageURL(p["Image URL"]);
+    const imgBlock = p["Image"] ? `
+      <div class="product-img">
+        <img src="${p["Image"]}" onerror="this.parentElement.style.display='none'">
+      </div>
+    ` : "";
 
     c.innerHTML+=`
       <div class="card">
+        ${imgBlock}
         <div class="card-body">
           <h3>${p["Name"]}</h3>
           <p class="price">${p["Price"] || "N/A"} TZS</p>
-          <p>${p["Description"] || ""}</p>
+          <p class="desc">${p["Description"] || ""}</p>
 
           <div class="actions">
-            <a class="see" href="${img}" target="_blank">See Product</a>
+            <a class="see" href="javascript:void(0)" onclick="openProduct('${p["Name"]}','${p["Price"]}','${p["Category"]}','${p["Description"]}')">See Product</a>
             <button onclick="order('${p["Name"]}','${p["Price"]}')">
               Order Now
             </button>
@@ -552,7 +709,24 @@ function renderProducts(prods){
   });
 }
 
-/* ADMIN LIST */
+function openProduct(name, price, cat, desc){
+  pNameText = name;
+  pPriceText = price;
+
+  document.getElementById("pName").innerText = name;
+  document.getElementById("pPrice").innerText = price + " TZS";
+  document.getElementById("pDesc").innerText = desc;
+  document.getElementById("pCat").innerText = cat;
+
+  document.getElementById("products").style.display = "none";
+  document.getElementById("productPage").style.display = "block";
+}
+
+function backToHome(){
+  document.getElementById("productPage").style.display = "none";
+  document.getElementById("products").style.display = "grid";
+}
+
 function renderAdminList(prods){
   const list = document.getElementById("adminList");
   list.innerHTML="";
@@ -565,7 +739,7 @@ function renderAdminList(prods){
           <input id="aPrice_${i}" value="${p["Price"]}">
           <input id="aCat_${i}" value="${p["Category"]}">
           <input id="aDesc_${i}" value="${p["Description"]}">
-          <input id="aImg_${i}" value="${p["Image URL"]}">
+          <input id="aImg_${i}" value="${p["Image"] || ""}" placeholder="Image URL">
         </div>
         <div style="margin-top:10px;">
           <button onclick="updateProduct(${i})">Save</button>
@@ -576,13 +750,11 @@ function renderAdminList(prods){
   });
 }
 
-/* WHATSAPP ORDER */
 function order(name,price){
   const msg = `Hey KD I would like to order ${name} priced at ${price} TZS`;
   window.open("https://wa.me/255748814017?text="+encodeURIComponent(msg));
 }
 
-/* ADMIN LOGIN */
 function openAdminModal(){
   document.getElementById("adminModal").style.display = "flex";
 }
@@ -611,19 +783,17 @@ function logout(){
   document.getElementById("adminToggleBtn").style.display = "block";
 }
 
-/* AUTO LOGIN IF SESSION ACTIVE */
 if(sessionStorage.getItem("adminLogged") === "true"){
   showAdminPanel();
 }
 
-/* ADD PRODUCT */
 function addProduct(){
   const data = {
     Name: document.getElementById("newName").value,
     Price: document.getElementById("newPrice").value,
     Category: document.getElementById("newCategory").value,
     Description: document.getElementById("newDesc").value,
-    "Image URL": document.getElementById("newImg").value
+    Image: document.getElementById("newImage").value
   };
 
   fetch(`${SHEET_URL}?addProduct=true`, {
@@ -632,7 +802,6 @@ function addProduct(){
   }).then(()=>fetchProducts());
 }
 
-/* UPDATE PRODUCT */
 function updateProduct(i){
   const data = {
     index: i,
@@ -640,7 +809,7 @@ function updateProduct(i){
     Price: document.getElementById(`aPrice_${i}`).value,
     Category: document.getElementById(`aCat_${i}`).value,
     Description: document.getElementById(`aDesc_${i}`).value,
-    "Image URL": document.getElementById(`aImg_${i}`).value
+    Image: document.getElementById(`aImg_${i}`).value
   };
 
   fetch(`${SHEET_URL}?updateProduct=true`, {
@@ -649,17 +818,12 @@ function updateProduct(i){
   }).then(()=>fetchProducts());
 }
 
-/* DELETE PRODUCT */
 function deleteProduct(i){
   fetch(`${SHEET_URL}?deleteProduct=true`, {
     method:"POST",
     body: JSON.stringify({ index: i })
   }).then(()=>fetchProducts());
 }
-
-/* =========================
-   RATING + COMMENTS SYSTEM
-========================== */
 
 function selectRating(r){
   selectedRating = r;
@@ -690,13 +854,15 @@ function submitReview(){
     Rating: selectedRating,
     RatingEmoji: getEmojiText(selectedRating),
     Comment: comment,
-    Date: new Date().toLocaleString()
+    Date: new Date().toLocaleString(),
+    Reply: "",
+    ReplyDate: ""
   };
 
   fetch(`${REVIEWS_URL}?addReview=true`, {
     method:"POST",
     body: JSON.stringify(data)
-  }).then(()=>{
+  }).then(()=>{  
     document.getElementById("reviewComment").value="";
     selectedRating=0;
     document.querySelectorAll(".emojiBtn").forEach(b => b.classList.remove("active"));
@@ -704,6 +870,7 @@ function submitReview(){
     showThankYou();
     loadSummary();
     loadComments();
+    loadAdminReviews();
   });
 }
 
@@ -744,58 +911,109 @@ function loadComments(){
             <strong>${r.RatingEmoji}</strong>
             <p>${r.Comment}</p>
             <small>${r.Date}</small>
+            <p style="margin-top:8px;"><strong>Reply:</strong> ${r.Reply || "No reply yet."}</p>
           </div>
         `;
       });
     });
 }
 
-/* INITIAL LOAD */
+function loadAdminReviews(){
+  fetch(`${REVIEWS_URL}?reviews=true`)
+    .then(r=>r.json())
+    .then(data=>{
+      const list = document.getElementById("adminReviews");
+      list.innerHTML = "";
+
+      if(!data.length){
+        list.innerHTML = "<p>No reviews yet.</p>";
+        return;
+      }
+
+      data.slice(-10).reverse().forEach((r,i)=>{
+        list.innerHTML += `
+          <div style="border:1px solid #ccc; padding:12px; margin:8px 0; border-radius:12px;">
+            <strong>${r.RatingEmoji}</strong>
+            <p>${r.Comment}</p>
+            <small>${r.Date}</small>
+            <textarea id="reply_${i}" rows="2" placeholder="Write a reply...">${r.Reply || ""}</textarea>
+            <button onclick="saveReply(${i})" style="margin-top:8px;">Save Reply</button>
+          </div>
+        `;
+      });
+    });
+}
+
+function saveReply(i){
+  const reply = document.getElementById(`reply_${i}`).value.trim();
+
+  fetch(`${REVIEWS_URL}?replyReview=true`, {
+    method:"POST",
+    body: JSON.stringify({ index: i, Reply: reply, ReplyDate: new Date().toLocaleString() })
+  }).then(()=>{
+    loadComments();
+    loadAdminReviews();
+  });
+}
+
 fetchProducts();
 loadSummary();
 loadComments();
+loadAdminReviews();
 </script>
 
-<!-- PAYMENT INFORMATION -->
 <div class="payment">
   <h2>Payment Information</h2>
-  <div class="adminGrid">
-    <div>
-      <h3>Tigo Pesa (Lipa Namba)</h3>
+  <div class="paymentGrid">
+    <div class="paymentCard">
+      <h3>📱 Tigo Pesa (Lipa Namba)</h3>
       <p><strong>Merchant Number:</strong> 44257855</p>
       <p><strong>Name:</strong> DERICK DANIEL SUNGI</p>
     </div>
 
-    <div>
-      <h3>CRDB Bank (Merchant)</h3>
+    <div class="paymentCard">
+      <h3>🏦 CRDB Bank (Merchant)</h3>
       <p><strong>Merchant Number:</strong> 11607142</p>
       <p><strong>Name:</strong> DERICK DANIEL SUNGI</p>
     </div>
-  </div>
 
-  <p style="margin-top:14px;color:#555;font-size:0.9em;">
-    After payment, please send confirmation via WhatsApp.
-  </p>
+    <div class="paymentCard paymentNote">
+      <h3>⚠️ Important Note</h3>
+      <p>
+        After payment, send confirmation via WhatsApp.
+        <br><strong>WhatsApp:</strong> +255 748 814 017
+      </p>
+    </div>
+  </div>
 </div>
 
-<!-- ABOUT KD ENTERPRISE -->
 <div class="about">
-  <h2>About KD Enterprise</h2>
-  <p>
-    KD Enterprise is a local business dealing in electronics, phone accessories,
-    and furniture, providing reliable products at affordable prices. We focus on
-    fast communication, honest pricing, and customer satisfaction.
-  </p>
+  <div class="aboutGrid">
+    <div class="aboutCard">
+      <h2>About KD Enterprise</h2>
+      <p>
+        KD Enterprise is a trusted local business in Moshi KCMC dealing in electronics,
+        phone accessories, and furniture. We provide reliable products at affordable prices
+        with fast communication and honest pricing.
+      </p>
+      <p>
+        Orders are handled directly via WhatsApp for quick response and clear communication.
+      </p>
+    </div>
 
-  <p>
-    Orders are handled directly via WhatsApp to ensure quick response and clear
-    communication with our customers.
-  </p>
-
-  <p style="margin-bottom:0;">
-    <strong>CEO:</strong> Derick Daniel Sungi
-  </p>
+    <div class="aboutCard aboutCEO">
+      <h2>CEO</h2>
+      <p><strong>Derick Daniel Sungi</strong></p>
+      <p class="ceoTag">Founder • CEO • KD Enterprise</p>
+      <p class="ceoTag">Moshi, Tanzania</p>
+      <div class="ceoBadge">
+        <span>Trusted Seller</span>
+        <span>Fast Delivery</span>
+        <span>Verified</span>
+      </div>
+    </div>
+  </div>
 </div>
 
 </body>
-</html>
+</html>   
